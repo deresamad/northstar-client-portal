@@ -1,0 +1,103 @@
+<section class="hero-section">
+    <div class="hero-content">
+        <h1>Welcome to the Client Portal</h1>
+        <p class="hero-subtitle">Manage client relationships, review portfolios, and ensure compliance with NorthStar's comprehensive advisory platform.</p>
+    </div>
+</section>
+
+<section class="dashboard-stats">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+            </div>
+            <div class="stat-info">
+                <span class="stat-value"><%= stats.totalClients %></span>
+                <span class="stat-label">Total Clients</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon premium">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+            </div>
+            <div class="stat-info">
+                <span class="stat-value"><%= stats.premiumClients %></span>
+                <span class="stat-label">Premium & VIP</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon success">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+            </div>
+            <div class="stat-info">
+                <span class="stat-value"><%= stats.complianceCurrent %></span>
+                <span class="stat-label">Compliance Current</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon warning">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+            </div>
+            <div class="stat-info">
+                <span class="stat-value"><%= stats.reviewPending %></span>
+                <span class="stat-label">Review Pending</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="quick-actions">
+    <h2>Quick Actions</h2>
+    <div class="actions-grid">
+        <a href="/clients" class="action-card">
+            <div class="action-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+            </div>
+            <h3>View All Clients</h3>
+            <p>Access the complete client directory</p>
+        </a>
+    </div>
+</section>
+
+<section class="recent-clients">
+    <h2>Recent Client Activity</h2>
+    <div class="client-list-preview">
+        <% recentClients.forEach(function(client) { %>
+        <a href="/clients/<%= client.id %>" class="client-preview-card">
+            <div class="client-avatar">
+                <%= client.firstName.charAt(0) %><%= client.lastName.charAt(0) %>
+            </div>
+            <div class="client-preview-info">
+                <h4><%= client.firstName %> <%= client.lastName %></h4>
+                <span class="client-type"><%= client.accountType %> Account</span>
+            </div>
+            <div class="client-preview-meta">
+                <span class="classification-badge <%= client.classification.toLowerCase() %>"><%= client.classification %></span>
+                <span class="risk-badge <%= client.riskCategory.toLowerCase() %>"><%= client.riskCategory %></span>
+            </div>
+        </a>
+        <% }); %>
+    </div>
+    <div class="section-action">
+        <a href="/clients" class="btn btn-primary">View All Clients</a>
+    </div>
+</section>

@@ -1,0 +1,61 @@
+<section class="page-header">
+    <div class="page-header-content">
+        <h1>Client Directory</h1>
+        <p class="page-description">Complete listing of all client accounts managed by NorthStar Advisory Services</p>
+    </div>
+    <div class="page-actions">
+        <span class="results-count"><%= clients.length %> client<%= clients.length !== 1 ? 's' : '' %> found</span>
+    </div>
+</section>
+
+<section class="clients-list-section">
+    <% if (clients.length === 0) { %>
+    <div class="empty-state">
+        <h3>No Clients Found</h3>
+        <p>No clients are currently in the system.</p>
+    </div>
+    <% } else { %>
+    <div class="clients-grid">
+        <% clients.forEach(function(client) { %>
+        <article class="client-card">
+            <div class="client-card-header">
+                <div class="client-avatar large">
+                    <%= client.firstName.charAt(0) %><%= client.lastName.charAt(0) %>
+                </div>
+                <div class="client-badges">
+                    <span class="classification-badge <%= client.classification.toLowerCase() %>"><%= client.classification %></span>
+                    <span class="risk-badge <%= client.riskCategory.toLowerCase() %>"><%= client.riskCategory %> Risk</span>
+                </div>
+            </div>
+            <div class="client-card-body">
+                <h3 class="client-name"><%= client.firstName %> <%= client.lastName %></h3>
+                <p class="client-account-type"><%= client.accountType %> Account</p>
+                <div class="client-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Portfolio Value</span>
+                        <span class="detail-value">$<%= client.portfolioValue.toLocaleString() %></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Advisor</span>
+                        <span class="detail-value"><%= client.advisor %></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Client Since</span>
+                        <span class="detail-value"><%= new Date(client.clientSince).toLocaleDateString('en-US', { year: 'numeric', month: 'short' }) %></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Compliance</span>
+                        <span class="detail-value compliance-status <%= client.complianceStatus === 'Current' ? 'current' : 'pending' %>">
+                            <%= client.complianceStatus %>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="client-card-footer">
+                <a href="/clients/<%= client.id %>" class="btn btn-secondary">View Details</a>
+            </div>
+        </article>
+        <% }); %>
+    </div>
+    <% } %>
+</section>

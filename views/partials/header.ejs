@@ -1,0 +1,23 @@
+<header class="site-header">
+    <div class="container header-content">
+        <div class="logo-section">
+            <a href="/" class="logo-link">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+                        <path d="M20 6L20 34M6 20L34 20M10 10L30 30M30 10L10 30" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+                        <circle cx="20" cy="20" r="4" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="company-name">NorthStar</span>
+                    <span class="company-tagline">Advisory Services</span>
+                </div>
+            </a>
+        </div>
+        <div class="header-info">
+            <span class="portal-badge">Client Portal</span>
+            <span class="current-date"><%= new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+        </div>
+    </div>
+</header>

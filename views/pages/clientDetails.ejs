@@ -1,0 +1,121 @@
+<section class="page-header detail-header">
+    <div class="breadcrumb">
+        <a href="/">Dashboard</a>
+        <span class="separator">/</span>
+        <a href="/clients">Clients</a>
+        <span class="separator">/</span>
+        <span class="current"><%= client.firstName %> <%= client.lastName %></span>
+    </div>
+</section>
+
+<section class="client-profile">
+    <div class="profile-header">
+        <div class="profile-main">
+            <div class="client-avatar extra-large">
+                <%= client.firstName.charAt(0) %><%= client.lastName.charAt(0) %>
+            </div>
+            <div class="profile-title">
+                <h1><%= client.firstName %> <%= client.lastName %></h1>
+                <p class="profile-subtitle"><%= client.accountType %> Account</p>
+                <div class="profile-badges">
+                    <span class="classification-badge large <%= client.classification.toLowerCase() %>"><%= client.classification %></span>
+                    <span class="risk-badge large <%= client.riskCategory.toLowerCase() %>"><%= client.riskCategory %> Risk</span>
+                </div>
+            </div>
+        </div>
+        <div class="profile-actions">
+            <a href="/clients" class="btn btn-secondary">Back to Clients</a>
+        </div>
+    </div>
+
+    <div class="profile-content">
+        <div class="profile-grid">
+            <div class="profile-section portfolio-overview">
+                <h2>Portfolio Overview</h2>
+                <div class="overview-stats">
+                    <div class="overview-stat primary">
+                        <span class="stat-label">Portfolio Value</span>
+                        <span class="stat-value">$<%= client.portfolioValue.toLocaleString() %></span>
+                    </div>
+                    <div class="overview-stat">
+                        <span class="stat-label">Annual Income</span>
+                        <span class="stat-value">$<%= client.annualIncome.toLocaleString() %></span>
+                    </div>
+                </div>
+                <div class="overview-details">
+                    <div class="detail-row">
+                        <span class="label">Classification</span>
+                        <span class="value"><%= client.classification %></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Risk Category</span>
+                        <span class="value"><%= client.riskCategory %></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Account Type</span>
+                        <span class="value"><%= client.accountType %></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Assigned Advisor</span>
+                        <span class="value"><%= client.advisor %></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section contact-info">
+                <h2>Contact Information</h2>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span class="contact-label">Email</span>
+                        <span class="contact-value"><%= client.email %></span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Phone</span>
+                        <span class="contact-value"><%= client.phone %></span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Address</span>
+                        <span class="contact-value">
+                            <%= client.address.street %>,
+                            <%= client.address.city %>, <%= client.address.state %> <%= client.address.zip %>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section investment-goals">
+                <h2>Investment Goals</h2>
+                <ul class="goals-list">
+                    <% client.investmentGoals.forEach(function(goal) { %>
+                    <li class="goal-item"><%= goal %></li>
+                    <% }); %>
+                </ul>
+            </div>
+
+            <div class="profile-section relationship-timeline">
+                <h2>Relationship Timeline</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-label">Client Since</span>
+                        <span class="timeline-value"><%= new Date(client.clientSince).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-label">Last Review</span>
+                        <span class="timeline-value"><%= new Date(client.lastReviewDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-label">Next Review</span>
+                        <span class="timeline-value"><%= new Date(client.nextReviewDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section advisor-notes">
+                <h2>Advisor Notes</h2>
+                <div class="notes-content">
+                    <p><%= client.notes %></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
